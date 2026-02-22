@@ -1,0 +1,331 @@
+@import "../../.cache/matugen/colors.css";
+
+/* @define-color bgcolor rgba(26, 27, 38, 0.95); */
+@define-color color0 @surface_bright;
+@define-color color1 @on_primary_container;
+@define-color color2 @secondary;
+@define-color color3 @tertiary;
+@define-color color4 @on_primary_fixed;
+
+* {
+	border: none;
+	border-radius: 10px;
+    font-family: "JetbrainsMono Nerd Font";
+	font-size: 15px;
+    font-weight: normal;
+	min-height: 10px;
+	background: transparent;
+}
+
+window {}
+window#waybar { background-color: transparent; } /* La ventana principal debe ser transparente */
+
+/* 2. El contenedor 'main' es el que realmente lleva el fondo y las esquinas */
+window#waybar > box {
+    /* background-color: @bgcolor; */
+    /* border-radius: 10px; */
+	transition-property: background-color;
+	transition-duration: .5s;
+}
+
+/*
+window#waybar {
+	background: red;
+    margin-top: 6px;
+	transition-property: background-color;
+	transition-duration: .5s;
+}*/
+
+window#waybar.hidden {
+	opacity: 0.2;
+}
+
+/* Estilo para el contenedor principal del tooltip */
+tooltip {
+    background: alpha(@color1, 0.90); 
+    border: 1px solid @color3;
+    border-radius: 8px;
+}
+
+/* Estilo para el texto dentro del tooltip */
+tooltip label {
+	color: @color0;
+	font-size: 14px;
+    padding: 2px;                /* Espaciado interno del texto */
+}
+
+
+#window {
+	padding-left: 10px;
+	padding-right: 10px;
+	/* border-radius: 10px; */
+	transition: none;
+    /* color: transparent; */
+}
+
+
+#custom-pacman {
+    background-color: @color0;
+    border: 0.5px solid @color3;
+	color: @color1;
+	font-size: 0.9em;
+    padding: 0px 12px;
+    margin: 0px;
+}
+
+#custom-system {
+	font-size: 0.9em;
+    /* padding: 0px 12px; */
+    padding: 0px 14px 0px 6px;
+	margin: 0px;
+	color: @color0;
+}
+
+#disk, #cpu, #memory {
+	color: @color0;
+	font-size: 0.9em;
+	padding: 0px 10px;
+	margin: 0px;
+}
+
+/* --- NOTIFICACIONES --- */
+#custom-notification {
+	color: @color0;
+    /* padding: 0 8px; */
+    padding: 0px 8px;
+    /* margin: 0 8px; */
+}
+
+/* Cuando el modo "No Molestar" (DND) está activo */
+#custom-notification.dnd {
+    background: rgba(243, 139, 168, 0.15); /* Rojo suave */
+    color: #f38ba8;
+    border-color: rgba(243, 139, 168, 0.3);
+}
+
+/* Módulo de Salida (Altavoz/Auriculares) */
+#pulseaudio {
+    color: @color0;
+    /* margin: 2px 2px; */
+    padding: 0px 1px;
+	margin: 0px;
+    /* padding: 0px; */
+}
+
+/* Cuando conectas auriculares (cambia color o estilo si quieres) */
+#pulseaudio.headphone {
+    color: #b4befe; /* Lavanda para auriculares */
+}
+
+/* Módulo de Entrada (Micrófono) */
+#pulseaudio.microphone {
+    color: @color0;
+}
+
+/* Estados de Silencio */
+#pulseaudio.muted {
+    color: @error;
+}
+#pulseaudio.microphone.source-muted {
+    color: @error;
+}
+
+/* Evitar que el silencio del altavoz "contamine" al microfono */
+#pulseaudio.microphone {
+    color: @color0;
+}
+
+
+/* Módulo de Brillo */
+#backlight {
+    color: @color0;
+    padding: 0px 1px;
+    margin: 0px;
+}
+
+/* Si quieres que el color cambie cuando esté muy bajo (modo noche) */
+#backlight.low {
+    color: #fab387; /* Naranja más suave */
+}
+
+/* --- CONTENEDOR DEL TRAY --- */
+#tray {
+    background: alpha(@color1, .7);
+    background: alpha(@color4, .95);
+    color: @color0;
+    /* padding: 0 10px; */
+    padding: 0px 12px;
+    /* margin: 2px 2px; */
+    border: 1px solid alpha(@color0, 0.9); 
+
+    /* Define la fuente de iconos aquí */
+    font-family: "JetBrainsMono Nerd Font", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    color: red;
+}
+
+/* Estilo para los iconos de la bandeja */
+#tray > .passive {
+    /* Estilos específicos para iconos pasivos */
+}
+
+#tray > .active {
+    /* Estilos específicos para iconos activos */
+}
+
+#tray > .needs-attention {
+    /* Estilos para iconos que requieren atención */
+}
+
+
+/* --- MENÚS DESPLEGABLES (Context Menus) --- */
+/* Waybar usa GTK para los menús del tray. Esto estiliza el menú que sale al hacer clic */
+menu {
+    background-color: @color1;
+	border: 1px solid @color3;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+menuitem {
+	color: @color0;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+menuitem:hover {
+    background: @color3;
+	color: @color0;
+}
+
+/* --- BATTERY --- */
+#battery {
+    color: @color0;
+    padding: 0px 8px;
+    margin: 0px;
+    /* margin: 2px 8px; */
+	/* font-size: 0.9em; */
+}
+
+#battery.charging, #battery.plugged {
+    color: #94e2d5; /* Cyan cuando carga */
+    color: @color0;
+}
+
+#battery.warning:not(.charging) {
+    /* background: rgba(250, 179, 135, 0.15); */
+    color: #fab387;
+    /* border-color: rgba(250, 179, 135, 0.3); */
+	/* padding: 0px 10px 0px 8px; */
+}
+
+#battery.critical:not(.charging) {
+    /* background: rgba(243, 139, 168, 0.15); */
+    color: @error;
+    /* border-color: rgba(243, 139, 168, 0.4); */
+    /* Opcional: animación de parpadeo para crítico */
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* --- CLOCK --- */
+#clock {
+    background-color: @color0;
+    color: @color1;
+    border: 0.5px solid @color3;
+	font-size: 0.9em;
+    padding: 0px 12px;
+    margin: 0px;
+}
+
+/* --- POWER BUTTON --- */
+#custom-power {
+	color: @color0;
+	/* padding: 0 10px 0 5px; */
+	/* margin: 0 15px 0 8px; */
+    /* padding: 0px 10px 0px 5px; */
+    padding: 0px 12px 0px 2px;
+	margin: 0px;
+	/* text-shadow: 0 0 0px alpha(@on_primary, 0.5); */
+}
+#custom-power:hover {
+}
+
+/* Animación para batería crítica */
+@keyframes blink {
+    to {
+        background-color: rgba(243, 139, 168, 0.4);
+        color: @color0;
+    }
+}
+
+/*
+button {
+	box-shadow: inset 0 -3px transparent;
+	border: none;
+	border-radius: 0;
+}
+
+button:hover {
+	background: inherit;
+	box-shadow: inset 0 -3px #ffffff;
+}
+*/
+
+/* Contenedor principal de los espacios de trabajo */
+#workspaces {
+    background-color: @color0;
+    border: 0.5px solid @color3;
+    /* margin: 2px 8px; */
+    padding: 0px;
+    padding-right: 5px;
+    /* border: 1px solid rgba(0, 0, 0, 0.1); */
+}
+
+/* Estilo para cada círculo individual */
+#workspaces button {
+    /* color: alpha(@on_primary_container, 0.60); */
+	color: alpha(@color1, 0.40);
+    padding: 0px 2px;
+	/* margin: 2px 2px; */
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.68); /* Animación elástica */
+	box-shadow: inset 0 -3px transparent;
+}
+
+/* Círculo Activo (El que estás viendo) */
+#workspaces button.active {
+    color: @color2;
+    font-size: 16px; /* Un poco más grande para dar efecto de expansión */
+}
+
+/* Efecto Hover (opcional) */
+#workspaces button:hover {
+    color: @color3;
+    box-shadow: inherit;
+    text-shadow: inherit;
+}
+
+/* Eliminar el subrayado o estilos por defecto de botones en Waybar */
+#workspaces button.focused {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+#workspaces button.empty{
+    color: alpha(@color1, 0.10);
+}
+
+
+
+
+.modules-left, .modules-center, .modules-right {
+	background-color: transparent;
+    background: alpha(@color1, .7);
+	border: 1px solid @color3;
+}
+.modules-center {
+	background-color: transparent;
+	border: transparent;
+}
