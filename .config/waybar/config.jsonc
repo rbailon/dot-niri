@@ -137,8 +137,9 @@
 
     "clock": {
         "timezone": "Atlantic/Canary", // Ajusta a tu zona
-        "format": " {:%H:%M}",
-        "format-alt": " {:%H:%M - %d %B %Y}",
+		"locale": "es_ES.utf-8",
+        "format": " {:L%H:%M - %d %B %Y}",
+        "format-alt": " {:%H:%M}",
         // "interval": 60,
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
