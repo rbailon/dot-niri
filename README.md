@@ -14,7 +14,15 @@ El objetivo es conservar y registrar los cambios de los archivos de configuraci�
   - waybar: Barra de estado/panel altamente personalizable para compositores Wayland 
   - wlogout: Menú/pantalla de salida gráfica (logout, reiniciar, apagar) para entornos Wayland
   - waypaper: Configurador de fondos de pantalla GUI para gestores de ventanas Wayland y Xorg
+  - matugen: Herramienta que genera esquemas de colores automáticos basados en el estilo "Material You" (Material Design 3) a partir de una imagen de fondo o un color
 
 
 ### Extras
   - TigerVNC: Implementación (servidor y cliente) de VNC para control remoto de escritorios
+
+
+### Archlinux
+  ```sh
+  sudo pacman -Syu niri fuzzel foot swaync waybar waypaper matugen
+  paru -S swaylock-effects wlogout
+  ```
