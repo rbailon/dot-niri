@@ -1,6 +1,6 @@
 #!/bin/bash
 
-MODE=${1:-"light"}
+MODE=${1:-"dark"}
 
 # Directorio donde se guardará la imagen
 DIR="$HOME/Imágenes/Bing"
@@ -19,7 +19,7 @@ fi
 
 # Matar instancias previas de swaybg y lanzar la nueva
 pkill swaybg
-swaybg -i "$FILE_PATH" -m fill &
+swaybg -i "$FILE_PATH" -m fit &
 
 # Generar colore con matugen y aplicar
 # matugen image "$FILE_PATH" -m dark -t waybar -t swaync

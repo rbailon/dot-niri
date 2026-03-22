@@ -414,6 +414,31 @@ window-rule {
 
 }
 
+/* **********************
+Gnome Calculator Rules
+************************/
+window-rule {
+	match app-id="org.gnome.Calculator"
+	open-floating true
+}
+
+/* **********************
+Steam Rules
+************************/
+window-rule {
+    // Ventanas que SIEMPRE deben flotar en Steam
+    // "Friends List", "Settings", y los menús flotantes (que a veces no tienen título)
+    match app-id="^com.valvesoftware.Steam$|^steam$" title="^Steam$|^Settings$|^Friends List$|^.* - Chat$|^Music Player$|^Screenshot Uploader$|^Video Player$|^Steam - News$|^Big Picture Mode$"
+    open-floating true
+}
+
+window-rule {
+    // Para que los juegos se abran maximizados y no como una columna estrecha
+    match app-id=r#"^steam_app_.*$"#
+    open-maximized true
+}
+
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -435,6 +460,7 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
     Mod+Shift+Return hotkey-overlay-title="Open a Terminal with tmux: foot" { spawn "foot" "-e" "tmux"; }
     Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+Shift+Space hotkey-overlay-title="Select Waybar theme" { spawn "sh" "/home/rbailon/.config/fuzzel/scripts/waybar-menu.sh"; }
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Ctrl+Shift+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 	Mod+A hotkey-overlay-title="Files" { spawn "nautilus"; }
@@ -444,6 +470,7 @@ binds {
 
 	// Launch browser
     Mod+B hotkey-overlay-title="Open a Browser: Google Chrome" { spawn "flatpak" "run" "com.google.Chrome"; }
+    Mod+Shift+B hotkey-overlay-title="Open a Private Browser: Google Chrome" { spawn "flatpak" "run" "com.google.Chrome" "--incognito"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
