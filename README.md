@@ -26,3 +26,4 @@ El objetivo es conservar y registrar los cambios de los archivos de configuraciÃ
   sudo pacman -Syu niri fuzzel foot swaync waybar waypaper matugen
   paru -S swaylock-effects wlogout
   ```
+> Login Manager: la idea es usar greetd
